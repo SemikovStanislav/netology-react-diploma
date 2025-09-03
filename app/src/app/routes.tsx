@@ -1,14 +1,14 @@
 // src/routes.tsx
-import {createBrowserRouter, Outlet} from "react-router-dom";
+import {createBrowserRouter} from "react-router-dom";
 import {Page404, PageAbout, PageContacts} from "@/pages";
-import {Header} from "@/widgets/Header";
+import {Layout} from "@/widgets/Layout";
 
 
 
 export const router = createBrowserRouter([
     {
         path: "/",
-        element: <><Header/><h1>Main Layout</h1><Outlet/></>,
+        element: <Layout/>,
         children: [
             { index: true, element: <h1>Home</h1> },
             { path: "about", element: <PageAbout  /> },
