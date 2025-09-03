@@ -1,6 +1,7 @@
 import { NavLink } from "react-router-dom";
 import "./Header.css";
 import Logo from "@/shared/assets/images/logo.png";
+import * as React from "react";
 
 
 interface INavItem {
