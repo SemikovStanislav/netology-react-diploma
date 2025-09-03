@@ -1,0 +1,40 @@
+.banner-section {
+    position: relative;
+}
+
+.banner-img {
+    width: 100%;
+    display: block;
+}
+
+.banner-dim {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.banner-title {
+    position: absolute;
+    right: 5%;
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    z-index: 1;
+}
+
+/* варианты вертикального выравнивания */
+.banner-title.center {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.banner-title.top {
+    top: 10%;
+}
+
+.banner-title.bottom {
+    bottom: 10%;
+}
