@@ -1,5 +1,4 @@
 import { NavLink } from "react-router-dom";
-import "./Header.css";
 import Logo from "@/shared/assets/images/header-logo.png";
 import * as React from "react";
 
@@ -26,7 +25,7 @@ const NavItem: React.FC<INavItem> = ({to, label}) => {
 
 export const Header = () => {
     return (
-        <header className="header-container bg-light">
+        <header className="container bg-light">
             <div className="row">
                 <div className="col">
                     <nav className="navbar navbar-expand-sm navbar-light bg-light">
