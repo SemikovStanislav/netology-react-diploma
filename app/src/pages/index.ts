@@ -1,3 +1,5 @@
 export * from "./Page404.tsx"
 export * from "./PageContacts.tsx"
 export * from "./PageAbout.tsx"
+export * from "./PageMain.tsx"
+export * from "./PageSandbox.tsx"
