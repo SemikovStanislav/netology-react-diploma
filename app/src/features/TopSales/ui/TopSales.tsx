@@ -1,6 +1,6 @@
 import { useTopSales } from "../model/useTopSales";
 import { ProductGrid } from "@/entities/Product";
-import { ErrorAlert, PreLoader } from "@/shared/ui";
+import { Alert, PreLoader } from "@/shared/ui";
 import {DEFAULT_CURRENCY} from "@/app/constants.ts";
 
 export const TopSales = () => {
@@ -12,7 +12,7 @@ export const TopSales = () => {
         <section className="top-sales my-5">
             <h2 className="text-center mb-4">Хиты продаж!</h2>
 
-            {Boolean(error) && <ErrorAlert message="Не удалось загрузить хиты продаж" />}
+            {Boolean(error) && <Alert message="Не удалось загрузить хиты продаж"/>}
             {loading && <PreLoader />}
             {!loading && !error && (
                 <ProductGrid

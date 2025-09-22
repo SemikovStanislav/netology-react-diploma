@@ -1,2 +1,2 @@
 export * from "./PreLoader";
-export * from "./ErrorAlert"
+export * from "./Alert"
