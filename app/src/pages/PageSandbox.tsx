@@ -1,5 +1,5 @@
 import {ProductPreview} from "@/widgets/ProductPreview";
-import Logo from "@/shared/assets/images/logo.png";
+import Logo from "@/shared/assets/images/header-logo.png";
 import {ProductGrid} from "@/widgets/ProductGrid";
 import {TopSales} from "@/features/TopSales/ui/TopSales.tsx";
 
