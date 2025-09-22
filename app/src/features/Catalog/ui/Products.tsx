@@ -19,7 +19,7 @@ export const Products: React.FC<IProducts> = ({
                                               }) => {
     return (<>
         {Boolean(productsError) && <Alert message={"Не удалось загрузить продукты!"}/>}
-        {!Boolean(productsError) && !productsLoading && products.length == 0 && <Alert message={"В выбранной категории отстутствуют продукты"} type="warning"/>}
+        {!Boolean(productsError) && !productsLoading && products.length == 0 && <Alert message={"Товары не найдены"} type="info"/>}
         {!Boolean(productsError) && products.length > 0 && <ProductGrid products={products.map((p) => ({
             img: p.image,
             productName: p.title,

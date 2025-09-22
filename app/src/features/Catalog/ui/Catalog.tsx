@@ -2,9 +2,15 @@ import {useCategories, useProducts} from "@/features/Catalog/model";
 import {useState} from "react";
 import {Categories} from "@/features/Catalog/ui/Categories.tsx";
 import {Products} from "@/features/Catalog/ui/Products.tsx";
+import {Search} from "@/features/Catalog/ui/Search.tsx";
 
 
-export const Catalog = () => {
+interface ICatalog {
+    showSearch?: boolean;
+}
+
+export const Catalog: React.FC<ICatalog> = ({showSearch = false}) => {
+    const [searchValue, setSearchValue] = useState("");
     const [activeCategoryId, setActiveCategoryId] = useState<number | null>(null);
     const {
         data: categories,
@@ -17,12 +23,16 @@ export const Catalog = () => {
         error: productsError,
         loadMore: loadMoreProducts,
         canLoadMore: canLoadMoreProducts
-    } = useProducts(activeCategoryId);
+    } = useProducts(activeCategoryId, searchValue);
 
     if (!categoriesLoading && !categoriesError && categories.length == 0) return null;
 
     return <section className="catalog">
         <h2 className="text-center">Каталог</h2>
+        {showSearch && <Search
+            value={searchValue}
+            setValue={setSearchValue}
+        />}
         <Categories
             categoriesLoading={categoriesLoading}
             categoriesError={categoriesError}
