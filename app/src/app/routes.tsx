@@ -1,4 +1,3 @@
-// src/routes.tsx
 import {createBrowserRouter} from "react-router-dom";
 import {Page404, PageAbout, PageContacts, PageMain, PageSandbox} from "@/pages";
 import {Layout} from "@/widgets/Layout";

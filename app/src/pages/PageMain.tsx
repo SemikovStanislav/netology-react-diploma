@@ -1,6 +1,7 @@
 import { Banner } from "@/widgets/Banner";
 import BannerImg from "@/shared/assets/images/banner.png";
 import {TopSales} from "@/features/TopSales/ui/TopSales.tsx";
+import {Catalog} from "@/features/Catalog";
 
 export const PageMain = () => {
     return (
@@ -13,16 +14,7 @@ export const PageMain = () => {
                         title="К весне готовы!"
                     />
                     <TopSales/>
-                    {/* Заглушка   */}
-                    <section className="catalog">
-                        <h2 className="text-center">Каталог</h2>
-                        <div className="preloader">
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                        </div>
-                    </section>
+                    <Catalog/>
                 </div>
             </div>
         </main>

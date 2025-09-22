@@ -1,11 +1,11 @@
 import { useTopSales } from "../model/useTopSales";
 import { ProductGrid } from "@/entities/Product";
 import { ErrorAlert, PreLoader } from "@/shared/ui";
+import {DEFAULT_CURRENCY} from "@/app/constants.ts";
 
 export const TopSales = () => {
     const { data, loading, error } = useTopSales();
 
-    // если данных нет вообще (и ошибки нет) → скрываем блок
     if (!loading && !error && data.length === 0) return null;
 
     return (
@@ -20,7 +20,7 @@ export const TopSales = () => {
                         img: p.image,
                         productName: p.title,
                         price: p.price,
-                        currency: "руб.",
+                        currency: DEFAULT_CURRENCY,
                         link: `/catalog/${p.id}.html`,
                     }))}
                 />

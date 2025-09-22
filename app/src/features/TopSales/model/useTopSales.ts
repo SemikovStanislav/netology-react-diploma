@@ -1,4 +1,3 @@
-// src/features/top-sales/model/useTopSales.ts
 import { useEffect, useState } from "react";
 import { type Product, mapProduct } from "@/entities/Product";
 import { TopSalesApi } from "../api";
