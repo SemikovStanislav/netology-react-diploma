@@ -1,9 +1,13 @@
 import { mapProduct, type Product, ProductApi } from "@/entities/Product";
 import { useEffect, useRef, useState } from "react";
+import {useAppSelector} from "@/app/hooks.ts";
+import {selectCategoryId, selectQuery} from "@/features/CatalogFilters/model";
 
 const PAGE_SIZE = 6;
 
-export const useProducts = (category_id: number | null, searchValue: string) => {
+export const useProducts = () => {
+    const searchValue = useAppSelector(selectQuery)
+    const category_id = useAppSelector(selectCategoryId)
     const [data, setData] = useState<Product[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<unknown>(null);

@@ -1,22 +1,23 @@
 import {Alert, PreLoader} from "@/shared/ui";
 import type {   Category} from "@/entities/Category";
 import React from "react";
+import {selectCategoryId, setCategory} from "@/features/CatalogFilters/model";
+import {useAppDispatch, useAppSelector} from "@/app/hooks.ts";
 
 interface ICategories {
     categoriesLoading: boolean;
     categoriesError: unknown;
     categories: Category[];
-    activeCategoryId: number | null;
-    setActiveCategoryId: React.Dispatch<React.SetStateAction<number | null>>;
 }
 
 export const Categories: React.FC<ICategories> = ({
     categoriesLoading,
     categoriesError,
     categories,
-    activeCategoryId,
-    setActiveCategoryId,
                                                   }) => {
+    const activeCategoryId = useAppSelector(selectCategoryId)
+    const dispatch = useAppDispatch();
+
     return <>
         {categoriesLoading ? <PreLoader/> : null}
         {Boolean(categoriesError) ? <Alert message="Не удалось загрузить категории!"/> : null}
@@ -31,7 +32,7 @@ export const Categories: React.FC<ICategories> = ({
                                     href="#"
                                     onClick={(e) => {
                                         e.preventDefault();
-                                        setActiveCategoryId(category.id)
+                                        dispatch(setCategory(category.id))
                                     }}
                                 >
                                     {category.title}

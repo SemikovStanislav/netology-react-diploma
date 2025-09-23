@@ -1,6 +1,7 @@
 import { NavLink } from "react-router-dom";
 import Logo from "@/shared/assets/images/header-logo.png";
 import * as React from "react";
+import {HeaderControls} from "./HeaderControls";
 
 
 interface INavItem {
@@ -39,21 +40,7 @@ export const Header = () => {
                                 <NavItem to={"/about"} label={"О магазине"} />
                                 <NavItem to={"/contacts"} label={"Контакты"} />
                             </ul>
-                            <div>
-                                <div className="header-controls-pics">
-                                    <div data-id="search-expander"
-                                         className="header-controls-pic header-controls-search"></div>
-                                    {/* TODO: Do programmatic navigation on click to /cart.html*/}
-                                    <div className="header-controls-pic header-controls-cart">
-                                        <div className="header-controls-cart-full">1</div>
-                                        <div className="header-controls-cart-menu"></div>
-                                    </div>
-                                </div>
-                                <form data-id="search-form"
-                                      className="header-controls-search-form form-inline invisible">
-                                    <input className="form-control" placeholder="Поиск"/>
-                                </form>
-                            </div>
+                            <HeaderControls />
                         </div>
                     </nav>
                 </div>
