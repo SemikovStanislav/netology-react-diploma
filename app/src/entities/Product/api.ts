@@ -1,5 +1,5 @@
 import { getJSON } from "@/shared/api/http";
-import { type ProductDTO } from "./model";
+import {type ProductDetailDTO, type ProductDTO} from "./model";
 
 export const ProductApi = {
     list(
@@ -19,4 +19,12 @@ export const ProductApi = {
 
         return getJSON<ProductDTO[]>(url, signal);
     },
+    detail(
+        productId: string,
+        signal?: AbortSignal
+    ) {
+        const url = `/api/items/${productId}`;
+
+        return getJSON<ProductDetailDTO>(url, signal)
+    }
 };

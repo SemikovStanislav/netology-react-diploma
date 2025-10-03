@@ -21,7 +21,7 @@ export const TopSales = () => {
                         productName: p.title,
                         price: p.price,
                         currency: DEFAULT_CURRENCY,
-                        link: `/catalog/${p.id}.html`,
+                        link: `/catalog/${p.id}`,
                     }))}
                 />
             )}

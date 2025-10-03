@@ -308,3 +308,8 @@ h2, .h2 {
   background-color: #727e86;
   border-color: #727e86;
 }
+
+.disabled {
+  color: #727e86;
+  cursor: not-allowed;
+}

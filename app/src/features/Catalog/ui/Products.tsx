@@ -25,7 +25,7 @@ export const Products: React.FC<IProducts> = ({
             productName: p.title,
             price: p.price,
             currency: DEFAULT_CURRENCY,
-            link: `/catalog/${p.id}.html`,
+            link: `/catalog/${p.id}`,
         }))}
         />}
         {!Boolean(productsError) && productsLoading && <PreLoader/>}
