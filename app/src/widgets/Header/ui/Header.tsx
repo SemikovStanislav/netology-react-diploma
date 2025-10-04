@@ -39,7 +39,6 @@ export const Header = () => {
                                 <NavItem to={"/catalog"} label={"Каталог"} />
                                 <NavItem to={"/about"} label={"О магазине"} />
                                 <NavItem to={"/contacts"} label={"Контакты"} />
-                                <NavItem to={"/cart"} label={"Корзина"} />
                             </ul>
                             <HeaderControls />
                         </div>

@@ -1,5 +1,5 @@
 import { useSelector, useDispatch } from "react-redux"
-import { selectCartItems, selectCartTotal, selectCartCount } from "@/features/Cart/model"
+import {selectCartItems, selectCartTotal, selectCartCount, clearCart} from "@/features/Cart/model"
 import { removeItem } from "@/features/Cart/model"
 
 export const Cart = () => {
@@ -45,6 +45,14 @@ export const Cart = () => {
                 <tr>
                     <td colSpan={5} className="text-right">Общая стоимость</td>
                     <td>{total.toLocaleString()} руб.</td>
+                    <td>
+                        <button
+                            className="btn btn-outline-primary btn-sm"
+                            onClick={() => dispatch(clearCart())}
+                        >
+                            Очистить
+                        </button>
+                    </td>
                 </tr>
                 </tbody>
             </table>
