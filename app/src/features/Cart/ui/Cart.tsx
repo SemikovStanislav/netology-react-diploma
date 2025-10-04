@@ -1,35 +1,50 @@
+import { useSelector, useDispatch } from "react-redux"
+import { selectCartItems, selectCartTotal, selectCartCount } from "@/features/Cart/model"
+import { removeItem } from "@/features/Cart/model"
 
 export const Cart = () => {
+    const items = useSelector(selectCartItems)
+    const total = useSelector(selectCartTotal)
+    const count = useSelector(selectCartCount)
+    const dispatch = useDispatch()
+
     return (
         <section className="cart">
-            <h2 className="text-center">Корзина</h2>
+            <h2 className="text-center">Корзина ({count})</h2>
             <table className="table table-bordered">
                 <thead>
                 <tr>
-                    <th scope="col">#</th>
-                    <th scope="col">Название</th>
-                    <th scope="col">Размер</th>
-                    <th scope="col">Кол-во</th>
-                    <th scope="col">Стоимость</th>
-                    <th scope="col">Итого</th>
-                    <th scope="col">Действия</th>
+                    <th>#</th>
+                    <th>Название</th>
+                    <th>Размер</th>
+                    <th>Кол-во</th>
+                    <th>Стоимость</th>
+                    <th>Итого</th>
+                    <th>Действия</th>
                 </tr>
                 </thead>
                 <tbody>
-                <tr>
-                    <td scope="row">1</td>
-                    <td><a href="/products/1.html">Босоножки 'MYER'</a></td>
-                    <td>18 US</td>
-                    <td>1</td>
-                    <td>34 000 руб.</td>
-                    <td>34 000 руб.</td>
-                    <td>
-                        <button className="btn btn-outline-danger btn-sm">Удалить</button>
-                    </td>
-                </tr>
+                {items.map((item, index) => (
+                    <tr key={`${item.id}-${item.size}`}>
+                        <th scope="row">{index + 1}</th>
+                        <td>{item.title}</td>
+                        <td>{item.size}</td>
+                        <td>{item.quantity}</td>
+                        <td>{item.price.toLocaleString()} руб.</td>
+                        <td>{(item.price * item.quantity).toLocaleString()} руб.</td>
+                        <td>
+                            <button
+                                className="btn btn-outline-danger btn-sm"
+                                onClick={() => dispatch(removeItem({ id: item.id, size: item.size }))}
+                            >
+                                Удалить
+                            </button>
+                        </td>
+                    </tr>
+                ))}
                 <tr>
                     <td colSpan={5} className="text-right">Общая стоимость</td>
-                    <td>34 000 руб.</td>
+                    <td>{total.toLocaleString()} руб.</td>
                 </tr>
                 </tbody>
             </table>

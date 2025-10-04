@@ -5,6 +5,7 @@ import {ProductDetailWidget} from "@/entities/Product/ui/ProductDetailWidget.tsx
 import {SizesInStock} from "@/widgets/SizesInStock";
 import type {ProductSize} from "@/entities/Product";
 import {AmountSelector} from "@/widgets/AmountSelector";
+import {AddToCartButton} from "@/widgets/AddToCartButton/ui/AddToCartButton.tsx";
 
 interface IProductDetail {
     productId: string | undefined;
@@ -33,10 +34,6 @@ export const ProductDetail: React.FC<IProductDetail> = ({productId}) => {
     if (productError) return <Alert message={"Не удалось загрузить продукт!"} />;
     if (product == undefined) return null;
 
-    // TODO: сделать добавление в корзину
-
-    const hasAvailableSizes = product.sizes.some((s) => s.available);
-
     return (
         <section className="catalog-item">
             <ProductDetailWidget
@@ -48,16 +45,16 @@ export const ProductDetail: React.FC<IProductDetail> = ({productId}) => {
                             currentSize={currentSize}
                             setCurrentSize={setCurrentSize}
                         />
-                        {hasAvailableSizes && (
+                        {currentSize !== null && (
                             <>
-                                <p>
-                                    Количество:{" "}
-                                    <AmountSelector amount={amount} setAmount={setAmount} />
-                                </p>
-
-                                <button className="btn btn-danger btn-block btn-lg">
-                                    В корзину
-                                </button>
+                                <AmountSelector amount={amount} setAmount={setAmount} />
+                                <AddToCartButton
+                                    id={product.id}
+                                    title={product.title}
+                                    size={currentSize.size}
+                                    price={product.price}
+                                    quantity={amount}
+                                />
                             </>
                         )}
                     </div>

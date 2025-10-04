@@ -22,14 +22,18 @@ export const AmountSelector: React.FC<AmountSelectorProps> = ({
     };
 
     return (
-        <span className="btn-group btn-group-sm pl-2">
-          <button className="btn btn-secondary" onClick={dec} disabled={amount <= min}>
-            -
-          </button>
-          <span className="btn btn-outline-primary">{amount}</span>
-          <button className="btn btn-secondary" onClick={inc} disabled={max !== undefined && amount >= max}>
-            +
-          </button>
-        </span>
+        <p>
+            Количество:{" "}
+            <span className="btn-group btn-group-sm pl-2">
+              <button className="btn btn-secondary" onClick={dec} disabled={amount <= min}>
+                -
+              </button>
+              <span className="btn btn-outline-primary">{amount}</span>
+              <button className="btn btn-secondary" onClick={inc} disabled={max !== undefined && amount >= max}>
+                +
+              </button>
+            </span>
+        </p>
+
     );
 };
