@@ -8,3 +8,23 @@ export async function getJSON<T>(path: string, signal?: AbortSignal): Promise<T>
 
     return result.json() as Promise<T>;
 }
+
+export async function postJSON(
+    path: string,
+    body: unknown,
+    signal?: AbortSignal
+) {
+    const url = `${API_URL}${path}`
+
+    const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+        signal,
+    });
+
+    if (!res.ok) {
+        const text = await res.text().catch(() => "");
+        throw new Error(`POST ${url} failed: ${res.status} ${text}`);
+    }
+}

@@ -1,5 +1,6 @@
 import {useAppDispatch} from "@/app/hooks.ts";
 import {addItem} from "@/features/Cart/model";
+import {useNavigate} from "react-router-dom";
 
 interface IAddToCartButton {
     id: number,
@@ -11,9 +12,11 @@ interface IAddToCartButton {
 
 export const AddToCartButton: React.FC<IAddToCartButton> = (props) => {
     const dispatch = useAppDispatch()
+    const navigate = useNavigate();
 
     const handleAddToCart = () => {
         dispatch(addItem(props))
+        navigate("/cart")
     }
 
     return (

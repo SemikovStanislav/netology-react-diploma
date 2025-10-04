@@ -11,7 +11,7 @@ export const AmountSelector: React.FC<AmountSelectorProps> = ({
                                                                   amount,
                                                                   setAmount,
                                                                   min = 1,
-                                                                  max,
+                                                                  max = 10,
                                                               }) => {
     const dec = () => {
         if (amount > min) setAmount(amount - 1);
