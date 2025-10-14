@@ -22,7 +22,7 @@ export const ProductPreview: React.FC<IProductPreview> = ({
                 <img src={img} alt={productName} />
             </div>
             <div className="card-body">
-                <p className="card-text">{productName}</p>
+                <p className="card-text product-card-text">{productName}</p>
                 <p className="card-text">{price.toLocaleString()} {currency}</p>
                 <Link to={link} className="btn btn-outline-primary">Заказать</Link>
             </div>
