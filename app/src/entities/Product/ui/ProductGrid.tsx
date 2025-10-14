@@ -16,7 +16,7 @@ export const ProductGrid: React.FC<IProductGrid> = ({ products }) => {
     return (
         <div className="row">
             {products.map((p) => (
-                <div className="col-4">
+                <div className="col-4 mb-4">
                     <ProductPreview
                         img={p.img}
                         productName={p.productName}

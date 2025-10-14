@@ -18,7 +18,9 @@ export const ProductPreview: React.FC<IProductPreview> = ({
                                                           }) => {
     return (
         <div className="card">
-            <img src={img} className="card-img-top img-fluid" alt={productName}/>
+            <div className="product-image-box">
+                <img src={img} alt={productName} />
+            </div>
             <div className="card-body">
                 <p className="card-text">{productName}</p>
                 <p className="card-text">{price.toLocaleString()} {currency}</p>
